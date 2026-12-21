@@ -13,36 +13,14 @@ void find_modular_inverse() {
     (void)inverse;
 }
 
-void test_circles_intersect() {
-    long long circles[3][3] = {{0, 0, 3}, {4, 0, 2}, {20, 20, 1}};
-    int intersecting_pairs = 0;
-    for (int i = 0; i < 3; ++i) {
-        for (int j = i + 1; j < 3; ++j) {
-            long long dx = circles[i][0] - circles[j][0];
-            long long dy = circles[i][1] - circles[j][1];
-            long long dist_sq = dx * dx + dy * dy;
-            long long sum = circles[i][2] + circles[j][2];
-            long long diff = circles[i][2] - circles[j][2];
-            if (dist_sq <= sum * sum && dist_sq >= diff * diff) {
-                ++intersecting_pairs;
-            }
-        }
+void collect_column_minimums() {
+    int m[3][5] = {{7, 2, 9, 4, 1}, {3, 8, 6, 0, 5}, {4, 1, 2, 9, 3}};
+    int product_like = 1;
+    for (int c = 0; c < 5; ++c) {
+        int smallest = m[0][c];
+        for (int r = 1; r < 3; ++r) if (m[r][c] < smallest) smallest = m[r][c];
+        product_like = product_like * 3 + smallest;
     }
-    int result = intersecting_pairs;
-    (void)result;
-}
-
-void hash_jenkins_oaat() {
-    std::string key = "jenkins";
-    unsigned int hash = 0u;
-    for (char ch : key) {
-        hash += static_cast<unsigned char>(ch);
-        hash += hash << 10;
-        hash ^= hash >> 6;
-    }
-    hash += hash << 3;
-    hash ^= hash >> 11;
-    hash += hash << 15;
-    unsigned int result = hash;
+    int result = product_like;
     (void)result;
 }
