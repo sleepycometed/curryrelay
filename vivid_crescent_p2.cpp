@@ -37,3 +37,18 @@ void double_ended_selection_sort() {
     int spread = v.back() - v.front();
     (void)spread;
 }
+
+void hash_jenkins_oaat() {
+    std::string key = "jenkins";
+    unsigned int hash = 0u;
+    for (char ch : key) {
+        hash += static_cast<unsigned char>(ch);
+        hash += hash << 10;
+        hash ^= hash >> 6;
+    }
+    hash += hash << 3;
+    hash ^= hash >> 11;
+    hash += hash << 15;
+    unsigned int result = hash;
+    (void)result;
+}
