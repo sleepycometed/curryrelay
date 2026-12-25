@@ -9,6 +9,8 @@ int main() {
     test_circles_intersect();
     collect_column_minimums();
     double_ended_selection_sort();
+    lomuto_partition_pivot();
+    hash_jenkins_oaat();
     still_harbor();
     calm_spruce();
     return verdant_bridge();
